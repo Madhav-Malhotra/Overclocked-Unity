@@ -53,7 +53,10 @@ public static class PipelineValidator
         }
 
         for (int way = 0; way < statesB.Length; way++)
+        {
             CheckReverseFetch(statesB[way], nextSpawnPc, stations, way, showWay, errors);
+            CheckMissingBricks(statesB[way], expectedByWay[way], nextSpawnPc, stations, way, showWay, errors);
+        }
 
         if (statesB.Length > 1)
             CheckFetchOrdering(stations, errors);
@@ -141,11 +144,48 @@ public static class PipelineValidator
             errors.Add(new ValidationError(brickStage,
                 $"Instruction should not be placed in way {stationWay}. {pcTag}"));
         }
+        else if (brick.IsProcessed)
+        {
+            // Already retired: the hardware has moved on, so it can't stay on a station.
+            errors.Add(new ValidationError(brickStage,
+                $"This instruction is finished. Take it to the End platform. {pcTag}"));
+        }
         else
         {
             // Brick's PC is not in any active pipeline stage and not the next fetch.
             errors.Add(new ValidationError(brickStage,
                 $"Instruction is not in the pipeline at this stage. {pcTag}"));
+        }
+    }
+
+    // Counterpart of CheckStation: every instruction the hardware has in Decode..Writeback this
+    // cycle must have its brick on a station. Without this, a brick the player is holding (or left
+    // on a plain table) lets T pass, the instruction retires without the brick being marked
+    // processed, and the brick can then never be delivered to the End platform. A brick that IS
+    // on some station but the wrong one is already reported by CheckStation, so it's skipped here.
+    private static void CheckMissingBricks(CPUState wayState, Dictionary<uint, PipelineStage> expected,
+        uint nextSpawnPc, CPUStation[] stations, int way, bool showWay, List<ValidationError> errors)
+    {
+        foreach (var entry in expected)
+        {
+            uint pc = entry.Key;
+            if (pc >= nextSpawnPc) continue; // no brick was ever spawned for this address
+
+            bool onStation = false;
+            foreach (var station in stations)
+            {
+                if (station != null && station.HasBrick && station.CurrentBrick != null &&
+                    station.CurrentBrick.InstructionPc == pc)
+                {
+                    onStation = true;
+                    break;
+                }
+            }
+            if (onStation) continue;
+
+            string pcTag = showWay ? $"[pc=0x{PcHex(pc)}, way={way}]" : $"[pc=0x{PcHex(pc)}]";
+            errors.Add(new ValidationError(entry.Value,
+                $"Instruction should be at {entry.Value}.{StallLabel(wayState, way)} {pcTag}"));
         }
     }
 

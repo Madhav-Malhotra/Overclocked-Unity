@@ -1,8 +1,32 @@
 {
   "levelName": "Keeping the Pipeline Full",
-  "blurb": "Keep several instructions in flight at once, each in a different stage. See how overlapping work makes the CPU faster.",
+  "blurb": "Learn how the CPU multitasks by processing multiple instructions at different stages.",
   "sceneName": "FiveStage",
   "timeLimit": 120,
+  "tips": [
+    {
+      "title": "An assembly line",
+      "text": "Each stage can work on a different instruction at the same time. While one brick executes, the next can decode and another can be fetched."
+    },
+    {
+      "title": "Keep Fetch busy",
+      "text": "Try to start a new instruction here every tick. Once the pipeline is full, one instruction finishes every tick instead of one every five.",
+      "target": "fetch",
+      "placement": "above"
+    },
+    {
+      "title": "Program Counter",
+      "text": "Each brick's Program Counter is 4 higher than the one before, because every instruction is 4 bytes long. That is how Fetch knows where the next instruction lives.",
+      "target": "monitor-pc",
+      "placement": "below"
+    },
+    {
+      "title": "Forwarding",
+      "text": "sub needs x5, but addi has not written it back yet. The CPU forwards addi's result straight from Execute to the next instruction, so nobody has to wait.",
+      "target": "execute",
+      "placement": "above"
+    }
+  ],
   "instructions": [
     {
       "label": "addi x5, x0, 1",

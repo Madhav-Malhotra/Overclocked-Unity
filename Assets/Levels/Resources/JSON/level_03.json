@@ -3,6 +3,36 @@
   "blurb": "An instruction needs a value that a load hasn't fetched yet. Learn why the pipeline has to stall and wait.",
   "sceneName": "FiveStage",
   "timeLimit": 150,
+  "tips": [
+    {
+      "title": "Loads",
+      "text": "lw (load word) reads a value from data memory, so its result only exists after the Memory stage.",
+      "target": "memory",
+      "placement": "above"
+    },
+    {
+      "title": "Address",
+      "text": "Once lw reaches Memory, the monitor's Address field shows which address it read. Execute worked it out as x2 + 0.",
+      "target": "monitor-addr",
+      "placement": "below"
+    },
+    {
+      "title": "Load-use hazard",
+      "text": "The next addi needs that loaded value right away, which is too early even for forwarding. So the CPU stalls: addi waits in Decode for one extra tick while an empty bubble moves on in its place.",
+      "target": "decode",
+      "placement": "above"
+    },
+    {
+      "title": "During a stall",
+      "text": "When the pipeline stalls, leave the Fetch and Decode bricks where they are and press T. Everything behind the stall holds still.",
+      "target": "fetch",
+      "placement": "above"
+    },
+    {
+      "title": "Hiding the wait",
+      "text": "Every stall is a wasted tick. Compilers try to move an independent instruction, like addi x2, between a load and its use to fill the gap."
+    }
+  ],
   "instructions": [
     {
       "label": "lw x5, 0(x2)",

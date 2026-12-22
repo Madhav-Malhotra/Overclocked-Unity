@@ -13,6 +13,23 @@ public static class SceneLoader
         SceneManager.LoadScene(MainMenuScene);
     }
 
+    // Returns to the main menu with the level picker open, so players read the next level's blurb
+    // before starting it. MainMenuUI consumes the request once the menu has loaded.
+    static bool levelPickerRequested;
+
+    public static void LoadLevelPicker()
+    {
+        levelPickerRequested = true;
+        LoadMainMenu();
+    }
+
+    public static bool ConsumeLevelPickerRequest()
+    {
+        bool requested = levelPickerRequested;
+        levelPickerRequested = false;
+        return requested;
+    }
+
     public static void LoadGame(int levelIndex)
     {
         LevelTransferData.NextLevelIndex = levelIndex;

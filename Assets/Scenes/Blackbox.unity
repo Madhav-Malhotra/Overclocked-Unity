@@ -962,6 +962,11 @@ GameObject:
   - component: {fileID: 444366827}
   - component: {fileID: 444366826}
   - component: {fileID: 444366825}
+  - component: {fileID: 444366832}
+  - component: {fileID: 444366831}
+  - component: {fileID: 444366830}
+  - component: {fileID: 444366829}
+  - component: {fileID: 444366828}
   m_Layer: 0
   m_Name: InstructionMonitorWallPanel
   m_TagString: Untagged
@@ -1022,6 +1027,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &444366828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444366824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ba7da254db0ca4eac09a45aa5a7f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipTarget
+  id: monitor-rd
+  uiElement: rd-row
+--- !u!114 &444366829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444366824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ba7da254db0ca4eac09a45aa5a7f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipTarget
+  id: monitor-addr
+  uiElement: addr-row
+--- !u!114 &444366830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444366824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ba7da254db0ca4eac09a45aa5a7f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipTarget
+  id: monitor-inst
+  uiElement: inst-row
+--- !u!114 &444366831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444366824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ba7da254db0ca4eac09a45aa5a7f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipTarget
+  id: monitor-pc
+  uiElement: pc-row
+--- !u!114 &444366832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444366824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ba7da254db0ca4eac09a45aa5a7f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipTarget
+  id: instruction-monitor
+  uiElement: instruction-monitor-panel
 --- !u!1 &513995935
 GameObject:
   m_ObjectHideFlags: 0
@@ -2852,6 +2927,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TipTarget
   id: end-platform
+  uiElement: 
 --- !u!1 &1713439520
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,6 +3441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TipTarget
   id: blackbox-cpu
+  uiElement: 
 --- !u!1 &2109852071 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7976094410582224280, guid: 20ca1399a433145e2967ff37c2b8b6e5, type: 3}
@@ -3400,6 +3477,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TipTarget
   id: start-platform
+  uiElement: 
 --- !u!1001 &9216950772531557593
 PrefabInstance:
   m_ObjectHideFlags: 0

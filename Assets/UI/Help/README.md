@@ -48,15 +48,21 @@ level. Any number of steps; the card shows "n / N".
 | `placement` | `above` / `below` / `left` / `right` = put the card next to the target. Empty (or no target) = fixed spot at the top right of the screen. |
 
 The tour starts automatically on level load (unless disabled in Settings) and can be replayed from
-the **Tips** button. Each card has Back / Next and an X to dismiss. The **?** button / **F1** opens
+the **Tips** button. Each card has Back / Next and an X to dismiss. The **?** button / **?** key (`/`, `HelpOverlay.Update`) opens
 the tutorial, which pauses the game.
 
 ### Tip targets
 
 Add a `TipTarget` component to any scene object and give it a unique `id`. Tips refer to that id, so
 there is no name/type guessing. Duplicate ids are logged as errors. Ids currently in use:
-`start-platform`, `end-platform` (FiveStage, Blackbox); `fetch`, `decode`, `execute`, `memory`,
-`writeback` (FiveStage); `blackbox-cpu` (Blackbox). Superscalar has none yet.
+`start-platform`, `end-platform` (all game scenes); `fetch`, `decode`, `execute`, `memory`,
+`writeback` (FiveStage, and way 0 in Superscalar); `fetch-1` ... `writeback-1` (way 1 in Superscalar);
+`blackbox-cpu` (Blackbox); `instruction-monitor`, `monitor-pc`, `monitor-inst`, `monitor-addr`,
+`monitor-rd` (all game scenes: the whole monitor and its four rows).
+
+For a world-space `UIDocument` (no renderers), set the `TipTarget`'s **UI Element** field to the name of a
+`VisualElement` to outline just that element; one object can hold several `TipTarget`s. Any panel
+settings, pivot, scale or rotation work; the element's `worldBound` is already in the document's local space.
 
 ## 3. Wiring a new screen
 

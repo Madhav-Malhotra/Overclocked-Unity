@@ -12,6 +12,7 @@ public class LevelTipsController : MonoBehaviour
 {
     const float CardWidth = 560f, CardMargin = 24f, RingPad = 12f; // CardWidth must match .help-tip-card in HelpOverlay.uss
     const float FixedRight = 36f, FixedTop = 120f; // below the HUD help buttons
+    const float AboveGap = 120f; // "above" cards sit higher so they don't cover station timers
 
     [SerializeField] private UIDocument uiDocument;
 
@@ -168,7 +169,7 @@ public class LevelTipsController : MonoBehaviour
             ring.style.left = r.x; ring.style.top = r.y; ring.style.width = r.width; ring.style.height = r.height;
             switch ((tips[index].placement ?? "").ToLowerInvariant())
             {
-                case "above": x = r.center.x - CardWidth / 2; y = r.y - cardH - CardMargin; break;
+                case "above": x = r.center.x - CardWidth / 2; y = r.y - cardH - AboveGap; break;
                 case "below": x = r.center.x - CardWidth / 2; y = r.yMax + CardMargin; break;
                 case "left":  x = r.x - CardWidth - CardMargin; y = r.center.y - cardH / 2; break;
                 case "right": x = r.xMax + CardMargin; y = r.center.y - cardH / 2; break;

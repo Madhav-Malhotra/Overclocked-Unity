@@ -1,8 +1,8 @@
 ---
-title: Registers and memory
+title: Registers/memory
 category: Computer Architecture
 icon: save
-order: 22
+order: 21
 keywords: register, regfile, x0, memory, data, store, load, pc
 ---
 A CPU keeps data in two places.
@@ -16,3 +16,5 @@ The **program counter (PC)** holds the address of the next instruction to fetch.
 - **Register file** - the block of 32 registers.
 - **Address** - the number that says *where* in memory something lives.
 - **Program counter (PC)** - points at the instruction to run next.
+
+[RISC-V registers](topic:riscv-registers)

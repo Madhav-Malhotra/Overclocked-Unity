@@ -14,5 +14,3 @@ This game uses **RISC-V RV32I**, a small, clean instruction set that is easy to 
 - **Instruction set (ISA)** - the list of instructions a CPU understands.
 - **RISC-V** - an open, simple instruction set.
 - **RV32I** - RISC-V with 32-bit numbers and basic integer instructions.
-
-[The five pipeline stages](topic:pipeline)
