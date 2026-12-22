@@ -63,7 +63,7 @@ public class HelpOverlay : MonoBehaviour
         {
             if (kb.escapeKey.wasPressedThisFrame) CloseAll();
         }
-        else if (kb.f1Key.wasPressedThisFrame)
+        else if (kb.slashKey.wasPressedThisFrame) // the ? key (Shift + / on US layouts; Shift not required)
         {
             OpenTutorial();
         }

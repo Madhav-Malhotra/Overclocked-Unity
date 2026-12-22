@@ -84,7 +84,7 @@
 
 /* ---------- Left nav ---------- */
 .help-nav {
-    width: 440px;
+    width: 528px;
     flex-shrink: 0;
     padding: 20px;
     border-right-width: 1px;
