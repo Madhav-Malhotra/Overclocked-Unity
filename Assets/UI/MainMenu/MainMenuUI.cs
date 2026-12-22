@@ -15,4 +15,10 @@ public class MainMenuUI : MonoBehaviour
         root.Q<Button>("settings-btn")?.RegisterCallback<ClickEvent>(_ => HelpOverlay.Instance?.OpenSettings());
         root.Q<Button>("about-btn")?.RegisterCallback<ClickEvent>(_ => HelpOverlay.Instance?.OpenAbout());
     }
+
+    void Start()
+    {
+        // The end screen's Next Level button returns here with the picker open (after HelpOverlay.Awake built it).
+        if (SceneLoader.ConsumeLevelPickerRequest()) HelpOverlay.Instance?.OpenLevels();
+    }
 }

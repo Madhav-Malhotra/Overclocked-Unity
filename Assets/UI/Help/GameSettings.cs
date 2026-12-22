@@ -23,7 +23,7 @@ public static class GameSettings
 
     public static float MusicVolume
     {
-        get => PlayerPrefs.GetFloat(MusicKey, 1f);
+        get => PlayerPrefs.GetFloat(MusicKey, 0.5f);
         set
         {
             PlayerPrefs.SetFloat(MusicKey, Mathf.Clamp01(value));

@@ -97,8 +97,9 @@ public class EndScreenUI : MonoBehaviour
         SceneLoader.LoadGame(LevelTransferData.NextLevelIndex);
     }
 
+    // Opens the level picker rather than the next level directly, so players read its blurb first.
     private void OnNextLevel()
     {
-        SceneLoader.LoadGame(LevelTransferData.NextLevelIndex + 1);
+        SceneLoader.LoadLevelPicker();
     }
 }
