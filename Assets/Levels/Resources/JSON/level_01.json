@@ -1,8 +1,8 @@
 {
   "levelName": "One Instruction, Five Stages",
-  "blurb": "Open the box and walk one instruction through the five pipeline stages: Fetch, Decode, Execute, Memory and Writeback.",
+  "blurb": "Let's look inside the black box to see how instructions get processed in five stages: Fetch, Decode, Execute, Memory and Writeback.",
   "sceneName": "FiveStage",
-  "timeLimit": 60,
+  "timeLimit": 120,
   "tips": [
     {
       "title": "The pipeline",
@@ -16,8 +16,44 @@
     },
     {
       "title": "Fetch",
-      "text": "Place the brick here first, then press T to advance the whole pipeline one step.",
+      "text": "Fetch reads the next instruction from instruction memory, at the address held in the Program Counter. Place the brick here, then press T to advance the pipeline one step.",
       "target": "fetch",
+      "placement": "above"
+    },
+    {
+      "title": "Decode",
+      "text": "Decode works out what the instruction means and reads its source registers from the register file. Move the brick here after each tick.",
+      "target": "decode",
+      "placement": "above"
+    },
+    {
+      "title": "Decoded",
+      "text": "Before Decode, an instruction is just 32 bits of binary. Once decoded, the monitor can name it, because the CPU now knows what those bits mean.",
+      "target": "monitor-inst",
+      "placement": "below"
+    },
+    {
+      "title": "Execute",
+      "text": "Execute does the maths in the ALU (Arithmetic Logic Unit). For addi x5, x0, 1 that is 0 + 1.",
+      "target": "execute",
+      "placement": "above"
+    },
+    {
+      "title": "Memory",
+      "text": "Memory reads or writes data memory, but only loads and stores need it. An addi just passes through.",
+      "target": "memory",
+      "placement": "above"
+    },
+    {
+      "title": "Writeback",
+      "text": "Writeback saves the result into the destination register, so x5 now holds 1. The monitor's Destination Register field shows it.",
+      "target": "writeback",
+      "placement": "above"
+    },
+    {
+      "title": "Retired",
+      "text": "An instruction that has finished every stage is called retired. Deliver it here.",
+      "target": "end-platform",
       "placement": "above"
     }
   ],

@@ -1,8 +1,8 @@
 {
   "levelName": "Meet the CPU",
-  "blurb": "Meet the CPU as a single black box: feed it an instruction and watch it come out the other side. Learn the controls and how to deliver your first result.",
+  "blurb": "Learn game controls with the CPU as a black box. Just feed it an instruction and grab the result.",
   "sceneName": "Blackbox",
-  "timeLimit": 45,
+  "timeLimit": 90,
   "tips": [
     {
       "title": "Welcome",
@@ -10,19 +10,31 @@
     },
     {
       "title": "Instruction spawner",
-      "text": "This platform spawns instruction bricks. Stand next to it and press E to pick one up.",
+      "text": "We receive instruction bricks to process here. Stand next to the spawner and press E to pick up an instruction.",
       "target": "start-platform",
       "placement": "above"
     },
     {
+      "title": "Instruction monitor",
+      "text": "The monitor describes the brick you are holding. Fields fill in as you process the brick.",
+      "target": "instruction-monitor",
+      "placement": "below"
+    },
+    {
       "title": "The CPU",
-      "text": "Carry the brick here and press E to place it. It will process automatically.",
+      "text": "Carry the brick to the CPU and press E to place it. It will process automatically.",
       "target": "blackbox-cpu",
       "placement": "above"
     },
     {
+      "title": "Check the result",
+      "text": "Press E to pick up the processed instruction brick. The monitor now shows the instruction label and results.",
+      "target": "monitor-rd",
+      "placement": "right"
+    },
+    {
       "title": "Deliver it",
-      "text": "Once processed, take the brick to the end platform. Press ? any time for help.",
+      "text": "Drop off the processed instruction here to end the level. You now know the basic loop: fetch instruction, process it, deliver it.",
       "target": "end-platform",
       "placement": "above"
     }

@@ -4,6 +4,32 @@
   "sceneName": "Superscalar",
   "cpuArchitecture": "Superscalar",
   "timeLimit": 180,
+  "tips": [
+    {
+      "title": "Two ways",
+      "text": "This second row of stations is a second pipeline, called a way. Each tick the CPU can fetch two instructions at once, one into each way.",
+      "target": "fetch-1",
+      "placement": "below"
+    },
+    {
+      "title": "Pairing up",
+      "text": "Two instructions can only travel together if the second does not need the first's result. If it does, the second way stalls here in Decode and waits.",
+      "target": "decode-1",
+      "placement": "below"
+    },
+    {
+      "title": "Branches",
+      "text": "blt and bne are branches: they decide in Execute whether to jump to a different instruction. Both compare x0 with x0 here, so neither jumps and the program keeps flowing.",
+      "target": "execute",
+      "placement": "above"
+    },
+    {
+      "title": "Going wider",
+      "text": "Both Writeback stations can retire an instruction in the same tick, double a single pipeline. Modern desktop CPUs go wider still, handling four to eight per tick.",
+      "target": "writeback-1",
+      "placement": "below"
+    }
+  ],
   "instructions": [
     {
       "label": "addi x5, x0, 1",
